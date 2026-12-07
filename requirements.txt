@@ -2,3 +2,5 @@ pandas
 openpyxl
 xlsxwriter
 streamlit
+requests
+beautifulsoup4
