@@ -1,0 +1,38 @@
+name: Daily Oman Fawtara Outreach (9:30 AM Oman Time)
+
+on:
+  schedule:
+    # 05:30 UTC = 09:30 AM Oman Time (GST, UTC+4) | Sunday to Thursday (Oman Workweek)
+    - cron: '30 5 * * 0-4'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  send-outreach:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Run Daily Email Outreach (5-7 Mails, 2-3 Min Gap)
+        env:
+          GMAIL_USER: ${{ secrets.GMAIL_USER }}
+          GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
+          APP_URL: ${{ secrets.APP_URL }}
+        run: python send_outreach.py
+
+      - name: Commit & Push Updated Lead Status
+        run: |
+          git config --local user.email "actions@github.com"
+          git config --local user.name "GitHub Actions Bot"
+          git add oman_fawtara_leads.csv
+          git diff --staged --quiet || git commit -m "Auto-update sent status for Oman Fawtara leads"
+          git push
