@@ -2,8 +2,8 @@ name: Daily Oman Fawtara Outreach (9:30 AM Oman Time)
 
 on:
   schedule:
-    # 05:30 UTC = 09:30 AM Oman Time (GST, UTC+4) | Sunday to Thursday (Oman Workweek)
-    - cron: '30 5 * * 0-4'
+    # 05:14 UTC = 09:14 AM Oman Time (GST) | 10:44 AM IST (Off-peak minute to avoid GitHub queue delay)
+    - cron: '14 5 * * 0-4'
   workflow_dispatch:
 
 permissions:
